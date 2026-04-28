@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>So2takt | Advanced Professional Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Outfit:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Montserrat", "sans-serif"],
+              outfit: ["Outfit", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="icon" href="Assets/Images/Logo.webp" />
+
+    <style>
+      /* ─── THEME VARIABLES ─────────────────────────────── */
+      :root {
+        --bg: #0b0a10;
+        --bg-card: #1a1525;
+        --accent1: 107, 33, 168;
+        --accent2: 76, 29, 149;
+        --accent-border: 167, 139, 250;
+        --accent-glow: 124, 58, 237;
+        --grid-color: 139, 92, 246;
+        --text-accent: #c4b5fd;
+        --nav-bg: rgba(11, 10, 16, 0.85);
+        --hero-from: #0b0a10;
+        --hero-mid: rgba(11, 10, 16, 0.7);
+      }
+
+      [data-theme="anime"] {
+        --bg: #120820;
+        --bg-card: #1a0b2e;
+        --accent1: 110, 15, 200;
+        --accent2: 190, 15, 90;
+        --accent-border: 225, 100, 255;
+        --accent-glow: 170, 30, 230;
+        --grid-color: 210, 50, 255;
+        --text-accent: #f8c7ff;
+        --nav-bg: rgba(8, 0, 18, 0.88);
+        --hero-from: #0e001f;
+        --hero-mid: rgba(8, 0, 18, 0.65);
+      }
+
+      [data-theme="scenery"] {
+        --bg: #071510;
+        --bg-card: #0d2018;
+        --accent1: 18, 115, 55;
+        --accent2: 8, 75, 35;
+        --accent-border: 100, 215, 135;
+        --accent-glow: 35, 175, 85;
+        --grid-color: 70, 195, 110;
+        --text-accent: #86efac;
+        --nav-bg: rgba(7, 21, 16, 0.88);
+        --hero-from: #071510;
+        --hero-mid: rgba(7, 21, 16, 0.65);
+      }
+
+      /* ─── BASE ─────────────────────────────────────────── */
+      body {
+        background-color: var(--bg);
+        color: #e2e8f0;
+        transition: background-color 0.5s ease;
+      }
+
+      .bg-grid {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+        background-size: 40px 40px;
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(var(--grid-color), 0.08) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(var(--grid-color), 0.08) 1px,
+            transparent 1px
+          );
+        pointer-events: none;
+      }
+
+      /* ─── BUTTONS ──────────────────────────────────────── */
+      .btn-glow {
+        background: linear-gradient(
+          135deg,
+          rgba(var(--accent1), 0.4),
+          rgba(var(--accent2), 0.4)
+        );
+        border: 1px solid rgba(var(--accent-border), 0.35);
+        box-shadow: 0 0 15px rgba(var(--accent-glow), 0.1);
+        transition: all 0.2s ease-in-out;
+      }
+      .btn-glow:hover {
+        background: linear-gradient(
+          135deg,
+          rgba(var(--accent1), 0.65),
+          rgba(var(--accent2), 0.65)
+        );
+        border-color: rgba(var(--accent-border), 0.65);
+        box-shadow: 0 0 22px rgba(var(--accent-glow), 0.28);
+      }
+
+      /* ─── NAV ──────────────────────────────────────────── */
+      #main-nav {
+        background-color: var(--nav-bg);
+        border-bottom: 1px solid rgba(var(--grid-color), 0.2);
+        transition:
+          background-color 0.5s ease,
+          border-color 0.5s ease;
+      }
+      #mobile-menu {
+        background-color: var(--nav-bg);
+        border-top: 1px solid rgba(var(--grid-color), 0.15);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+
+      /* ─── HERO ─────────────────────────────────────────── */
+      .hero-section {
+        background-color: var(--bg);
+        border-bottom: 1px solid rgba(var(--grid-color), 0.2);
+        transition:
+          background-color 0.5s ease,
+          border-color 0.5s ease;
+      }
+      .hero-overlay {
+        background: linear-gradient(
+          to right,
+          var(--hero-from),
+          var(--hero-mid),
+          transparent
+        );
+        transition: background 0.5s ease;
+      }
+
+      /* ─── CARDS ────────────────────────────────────────── */
+      .project-card {
+        background-color: var(--bg-card);
+        border: 1px solid rgba(var(--grid-color), 0.2);
+        transition:
+          border-color 0.2s ease,
+          background-color 0.5s ease;
+      }
+      .project-card:hover {
+        border-color: rgba(var(--grid-color), 0.55);
+      }
+
+      /* ─── PRICING ──────────────────────────────────────── */
+      .pricing-text {
+        color: var(--text-accent);
+        border-bottom: 1px solid rgba(var(--accent-border), 0.35);
+        transition: color 0.5s ease;
+      }
+
+      /* ─── FILTER BUTTONS ───────────────────────────────── */
+      .filter-inactive {
+        background-color: var(--bg-card);
+        border: 1px solid rgba(var(--grid-color), 0.25);
+        color: #9ca3af;
+        transition: all 0.2s ease;
+      }
+      .filter-inactive:hover {
+        border-color: rgba(var(--accent-border), 0.6);
+        color: #f2f2f2;
+      }
+      .filter-active {
+        background: linear-gradient(
+          135deg,
+          rgba(var(--accent1), 0.85),
+          rgba(var(--accent2), 0.85)
+        );
+        border: 1px solid rgba(var(--accent-border), 0.7);
+        color: #f2f2f2;
+        box-shadow: 0 0 12px rgba(var(--accent-glow), 0.35);
+      }
+
+      /* ─── SETTINGS PANEL ───────────────────────────────── */
+      .settings-panel {
+        background-color: var(--bg-card);
+        border: 1px solid rgba(var(--grid-color), 0.25);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+        transition: background-color 0.5s ease;
+      }
+      .theme-opt {
+        border: 2px solid transparent;
+        border-radius: 0.75rem;
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          border-color 0.2s ease;
+      }
+      .theme-opt:hover {
+        transform: translateY(-2px);
+      }
+      .theme-opt.active {
+        border-color: rgba(var(--accent-border), 0.9);
+      }
+
+      .theme-scifi {
+        background: linear-gradient(
+          135deg,
+          rgba(30, 15, 60, 0.85),
+          rgba(20, 10, 40, 0.85)
+        );
+      }
+      .theme-anime {
+        background: linear-gradient(
+          135deg,
+          rgba(60, 5, 100, 0.85),
+          rgba(100, 5, 45, 0.85)
+        );
+      }
+      .theme-scenery {
+        background: linear-gradient(
+          135deg,
+          rgba(10, 55, 28, 0.85),
+          rgba(8, 30, 16, 0.85)
+        );
+      }
+
+      /* ─── MODAL ────────────────────────────────────────── */
+      .modal-overlay {
+        -webkit-backdrop-filter: blur(5px);
+        backdrop-filter: blur(5px);
+      }
+      #modal-image {
+        transform: scale(1);
+      }
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      /* ─── HAMBURGER ANIMATION ──────────────────────────── */
+      .hline {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: #d1d5db;
+        border-radius: 9999px;
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease;
+      }
+    </style>
+  </head>
+
+  <body class="antialiased min-h-screen relative pb-12 font-sans">
+    <div class="bg-grid"></div>
+
+    <!-- ════════════════ NAVIGATION ════════════════ -->
+    <nav
+      id="main-nav"
+      aria-label="Main Navigation"
+      class="fixed top-0 w-full z-40 backdrop-blur-md"
+    >
+      <div
+        class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <a
+          href="https://discord.com/users/1036367504701923368"
+          class="text-xl font-bold text-[#f2f2f2] font-outfit tracking-wider"
+          >SO2TAKT</a
+        >
+
+        <!-- Desktop links -->
+        <div
+          class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300"
+        >
+          <a href="#" class="hover:text-[#f2f2f2] transition">Home</a>
+          <a href="#gallery" class="hover:text-[#f2f2f2] transition">Gallery</a>
+          <a href="#footer" class="hover:text-[#f2f2f2] transition">Contact</a>
+
+          <!-- Theme settings (desktop) -->
+          <div class="relative">
+            <button
+              id="settings-btn"
+              type="button"
+              aria-label="Open Theme Settings"
+              class="btn-glow flex items-center gap-2 px-4 py-2 rounded-full text-[#f2f2f2] text-xs font-semibold"
+            >
+              <i class="ph ph-paint-brush text-sm"></i> Theme
+            </button>
+            <div
+              id="settings-panel"
+              class="settings-panel absolute right-0 top-12 w-64 rounded-2xl p-4 hidden z-50"
+            >
+              <p
+                class="text-xs text-gray-500 mb-3 font-semibold uppercase tracking-widest"
+              >
+                Choose Theme
+              </p>
+              <div class="flex flex-col gap-2">
+                <button
+                  type="button"
+                  data-t="scifi"
+                  class="theme-opt theme-scifi active flex items-center gap-3 px-4 py-3 text-left"
+                >
+                  <span class="text-xl"></span>
+                  <div>
+                    <p class="text-sm font-semibold text-[#f2f2f2]">Sci-Fi</p>
+                    <p class="text-xs text-gray-400">Dark purple &amp; neon</p>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  data-t="anime"
+                  class="theme-opt theme-anime flex items-center gap-3 px-4 py-3 text-left"
+                >
+                  <span class="text-xl"></span>
+                  <div>
+                    <p class="text-sm font-semibold text-[#f2f2f2]">
+                      Anime (SAO)
+                    </p>
+                    <p class="text-xs text-gray-400">
+                      Deep violet &amp; magenta
+                    </p>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  data-t="scenery"
+                  class="theme-opt theme-scenery flex items-center gap-3 px-4 py-3 text-left"
+                >
+                  <span class="text-xl"></span>
+                  <div>
+                    <p class="text-sm font-semibold text-[#f2f2f2]">Scenery</p>
+                    <p class="text-xs text-gray-400">
+                      Mountain flowers &amp; mist
+                    </p>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile: theme btn + hamburger -->
+        <div class="flex md:hidden items-center gap-3">
+          <div class="relative">
+            <button
+              id="settings-btn-m"
+              type="button"
+              aria-label="Open Theme Settings"
+              class="btn-glow flex items-center px-3 py-2 rounded-full text-[#f2f2f2]"
+            >
+              <i class="ph ph-paint-brush text-base"></i>
+            </button>
+            <div
+              id="settings-panel-m"
+              class="settings-panel absolute right-0 top-12 w-60 rounded-2xl p-4 hidden z-50"
+            >
+              <p
+                class="text-xs text-gray-500 mb-3 font-semibold uppercase tracking-widest"
+              >
+                Choose Theme
+              </p>
+              <div class="flex flex-col gap-2">
+                <button
+                  type="button"
+                  data-t="scifi"
+                  class="theme-opt theme-scifi active flex items-center gap-3 px-4 py-3 text-left"
+                >
+                  <span class="text-xl"></span>
+                  <div>
+                    <p class="text-sm font-semibold text-[#f2f2f2]">Sci-Fi</p>
+                    <p class="text-xs text-gray-400">Dark purple &amp; neon</p>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  data-t="anime"
+                  class="theme-opt theme-anime flex items-center gap-3 px-4 py-3 text-left"
+                >
+                  <span class="text-xl"></span>
+                  <div>
+                    <p class="text-sm font-semibold text-[#f2f2f2]">
+                      Anime (SAO)
+                    </p>
+                    <p class="text-xs text-gray-400">
+                      Deep violet &amp; magenta
+                    </p>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  data-t="scenery"
+                  class="theme-opt theme-scenery flex items-center gap-3 px-4 py-3 text-left"
+                >
+                  <span class="text-xl"></span>
+                  <div>
+                    <p class="text-sm font-semibold text-[#f2f2f2]">Scenery</p>
+                    <p class="text-xs text-gray-400">
+                      Mountain flowers &amp; mist
+                    </p>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button
+            id="hamburger-btn"
+            type="button"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+            class="flex flex-col justify-center items-center w-9 h-9 gap-[5px] rounded-lg hover:bg-white/10 transition"
+          >
+            <span class="hline" id="h1"></span>
+            <span class="hline" id="h2"></span>
+            <span class="hline" id="h3"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile dropdown -->
+      <div id="mobile-menu" class="md:hidden hidden">
+        <div
+          class="flex flex-col px-6 py-5 gap-5 text-sm font-medium text-gray-300"
+        >
+          <a
+            href="#"
+            class="hover:text-[#f2f2f2] transition"
+            onclick="closeMobileMenu()"
+            >Home</a
+          >
+          <a
+            href="#gallery"
+            class="hover:text-[#f2f2f2] transition"
+            onclick="closeMobileMenu()"
+            >Gallery</a
+          >
+          <a
+            href="#footer"
+            class="hover:text-[#f2f2f2] transition"
+            onclick="closeMobileMenu()"
+            >Contact</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- ════════════════ MAIN ════════════════ -->
+    <main class="w-full">
+      <!-- HERO -->
+      <section
+        class="hero-section relative w-full min-h-[90vh] flex items-center pt-20 mb-20 overflow-hidden shadow-2xl"
+      >
+        <video
+          id="hero-video"
+          autoplay
+          loop
+          muted
+          class="absolute inset-0 w-full h-full object-cover"
+        >
+          <source id="hero-src" src="#" type="video/mp4" />
+        </video>
+        <div class="hero-overlay absolute inset-0"></div>
+
+        <div class="max-w-5xl mx-auto px-6 relative z-10 w-full">
+          <div class="max-w-3xl relative z-10">
+            <h1
+              class="text-5xl md:text-6xl font-bold text-[#f2f2f2] mb-4 font-outfit leading-tight"
+            >
+              Advanced Professional Builder
+            </h1>
+            <div
+              class="space-y-8 text-base md:text-lg text-gray-300 leading-relaxed mt-12"
+            >
+              <p>
+                I'm a Roblox builder with over
+                <strong>5+ years of experience</strong> and a strong track
+                record of happy clients. I specialize in creating detailed
+                environments, offering excellent communication, and providing
+                constant progress updates.
+              </p>
+              <p>
+                My builds are highly optimized and fairly priced. I am open to
+                any task if I feel I'm the right fit, and I negotiate prices
+                effectively to ensure efficient progress throughout the
+                commission.
+              </p>
+              <div class="pt-8">
+                <p class="pricing-text font-semibold text-lg inline-block pb-2">
+                  Pricing: 8k - 20k+ ROBUX (TAX COVERED ONLY)
+                </p>
+              </div>
+            </div>
+            <div
+              class="flex flex-col sm:flex-row gap-6 mt-16 pt-6 relative z-10"
+            >
+              <a
+                href="#footer"
+                class="btn-glow flex items-center justify-center gap-3 py-4 px-10 rounded-full text-[#f2f2f2] font-medium text-lg w-full sm:w-auto"
+              >
+                DISCORD
+                <i class="ph ph-discord-logo text-2xl" aria-hidden="true"></i>
+              </a>
+              <a
+                href="#footer"
+                class="btn-glow flex items-center justify-center gap-3 py-4 px-10 rounded-full text-[#f2f2f2] font-medium text-lg w-full sm:w-auto"
+              >
+                CONTACT
+                <i
+                  class="ph ph-envelope-simple text-2xl"
+                  aria-hidden="true"
+                ></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery" class="max-w-5xl mx-auto px-6 mb-20">
+        <h2
+          class="text-4xl font-bold text-center text-[#f2f2f2] mb-8 tracking-wide font-outfit"
+        >
+          Featured Builds
+        </h2>
+        <div
+          class="flex flex-wrap justify-center gap-3 mb-10"
+          id="filter-buttons"
+        ></div>
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 gap-8"
+          id="projects-grid"
+        ></div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer
+        id="footer"
+        class="max-w-5xl mx-auto px-6 border-t border-purple-500/20 pt-12 mt-16 pb-12 text-center"
+      >
+        <h3 class="text-2xl font-bold text-[#f2f2f2] mb-4 font-outfit">
+          Any Questions? Just Dm me.
+        </h3>
+        <p class="text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+          For more information just dm me I am a versatile builder with a
+          variety of styles so If you have questions just ask and we can
+          negotiate prices and others things you would like to know.
+        </p>
+        <div class="flex justify-center items-center mb-12">
+          <a
+            href="https://discord.com/users/1036367504701923368"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Join Discord Server"
+            class="btn-glow group flex items-center gap-3 px-8 py-4 rounded-full text-[#f2f2f2] font-medium text-lg"
+          >
+            <i class="ph ph-discord-logo text-2xl" aria-hidden="true"></i>
+            Here
+            <i
+              class="ph ph-arrow-right text-xl transition-transform duration-300 group-hover:-rotate-45"
+              aria-hidden="true"
+            ></i>
+          </a>
+        </div>
+        <p class="text-xs text-gray-600">
+          © 2026 So2takt. All rights reserved.
+        </p>
+      </footer>
+    </main>
+
+    <!-- ════════════════ IMAGE MODAL ════════════════ -->
+    <div
+      id="image-modal"
+      class="fixed inset-0 z-50 hidden flex items-center justify-center"
+    >
+      <div
+        class="modal-overlay absolute inset-0 bg-black/90"
+        onclick="closeModal()"
+      ></div>
+      <div
+        class="relative z-10 w-full max-w-6xl p-4 flex flex-col items-center"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Image Preview"
+      >
+        <button
+          type="button"
+          onclick="closeModal()"
+          aria-label="Close Modal"
+          class="absolute -top-10 right-4 text-[#f2f2f2] hover:text-purple-400 transition flex items-center gap-1 z-50"
+        >
+          <i class="ph ph-x text-2xl" aria-hidden="true"></i> Close
+        </button>
+        <div
+          class="relative overflow-hidden w-full flex justify-center mb-6 shadow-2xl border border-purple-500/30 bg-black/50"
+          id="image-container"
+        >
+          <img
+            id="modal-image"
+            src=""
+            alt="Project Full View"
+            class="max-h-[75vh] max-w-full object-contain transition-transform duration-200 cursor-move"
+          />
+        </div>
+        <div class="flex flex-wrap justify-center items-center gap-4">
+          <div
+            class="flex bg-[#1a1525] border border-purple-500/30 rounded-full overflow-hidden"
+          >
+            <button
+              type="button"
+              aria-label="Zoom Out"
+              onclick="changeZoom(-0.25)"
+              class="px-4 py-2 hover:bg-purple-900/50 text-[#f2f2f2] transition"
+            >
+              <i
+                class="ph ph-magnifying-glass-minus text-lg"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <div class="w-px bg-purple-500/30"></div>
+            <button
+              type="button"
+              aria-label="Zoom In"
+              onclick="changeZoom(0.25)"
+              class="px-4 py-2 hover:bg-purple-900/50 text-[#f2f2f2] transition"
+            >
+              <i
+                class="ph ph-magnifying-glass-plus text-lg"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <div class="w-px bg-purple-500/30"></div>
+            <button
+              type="button"
+              aria-label="Reset Zoom"
+              onclick="resetZoom()"
+              class="px-4 py-2 hover:bg-purple-900/50 text-[#f2f2f2] text-sm transition font-medium"
+            >
+              Reset
+            </button>
+          </div>
+          <a
+            id="modal-download"
+            href="#"
+            download
+            class="btn-glow flex items-center gap-2 py-2 px-6 rounded-full text-[#f2f2f2] font-medium"
+          >
+            <i class="ph ph-download-simple text-lg" aria-hidden="true"></i>
+            Download Image
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════ JAVASCRIPT ════════════════ -->
+    <script>
+      // ──────────────────────────────────────────────
+      //  THEME CONFIG — swap in your mp4 URLs here
+      // ──────────────────────────────────────────────
+      const THEMES = {
+        scifi: { attr: "scifi", video: "Assets/Videos/Scifi.mp4" }, // ← your sci-fi mp4
+        anime: { attr: "anime", video: "Assets/Videos/Anime.mp4" }, // ← your SAO mp4
+        scenery: { attr: "scenery", video: "Assets/Videos/Scenary.mp4" }, // ← your scenery mp4
+      };
+
+      let activeTheme = "scifi";
+
+      function applyTheme(key) {
+        activeTheme = key;
+        const t = THEMES[key];
+
+        // CSS vars
+        document.documentElement.setAttribute("data-theme", t.attr);
+
+        // Swap video
+        const vid = document.getElementById("hero-video");
+        const src = document.getElementById("hero-src");
+        src.src = t.video;
+        vid.load();
+        if (t.video !== "#") vid.play().catch(() => {});
+
+        // Update all theme buttons (desktop + mobile share [data-t])
+        document.querySelectorAll("[data-t]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.t === key);
+        });
+
+        // Persist
+        try {
+          localStorage.setItem("s2t-theme", key);
+        } catch (_) {}
+      }
+
+      // Wire theme buttons
+      document.querySelectorAll("[data-t]").forEach((btn) => {
+        btn.addEventListener("click", () => applyTheme(btn.dataset.t));
+      });
+
+      // ──────────────────────────────────────────────
+      //  SETTINGS PANEL TOGGLE
+      // ──────────────────────────────────────────────
+      function bindPanel(btnId, panelId) {
+        const btn = document.getElementById(btnId);
+        const panel = document.getElementById(panelId);
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          panel.classList.toggle("hidden");
+          // Close on outside click
+          if (!panel.classList.contains("hidden")) {
+            const handler = (ev) => {
+              if (!panel.contains(ev.target) && ev.target !== btn) {
+                panel.classList.add("hidden");
+                document.removeEventListener("click", handler);
+              }
+            };
+            setTimeout(() => document.addEventListener("click", handler), 0);
+          }
+        });
+      }
+      bindPanel("settings-btn", "settings-panel");
+      bindPanel("settings-btn-m", "settings-panel-m");
+
+      // ──────────────────────────────────────────────
+      //  HAMBURGER MENU
+      // ──────────────────────────────────────────────
+      const hamburger = document.getElementById("hamburger-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const h1 = document.getElementById("h1");
+      const h2 = document.getElementById("h2");
+      const h3 = document.getElementById("h3");
+
+      function openMobileMenu() {
+        mobileMenu.classList.remove("hidden");
+        hamburger.setAttribute("aria-expanded", "true");
+        h1.style.transform = "translateY(7px) rotate(45deg)";
+        h2.style.opacity = "0";
+        h3.style.transform = "translateY(-7px) rotate(-45deg)";
+      }
+      function closeMobileMenu() {
+        mobileMenu.classList.add("hidden");
+        hamburger.setAttribute("aria-expanded", "false");
+        h1.style.transform = "";
+        h2.style.opacity = "";
+        h3.style.transform = "";
+      }
+      hamburger.addEventListener("click", () =>
+        mobileMenu.classList.contains("hidden")
+          ? openMobileMenu()
+          : closeMobileMenu(),
+      );
+
+      // ──────────────────────────────────────────────
+      //  GALLERY
+      // ──────────────────────────────────────────────
+      const projectsData = [
+        {
+          id: 1,
+          title: "Metropolitan City Hall",
+          category: "Architecture",
+          image: "Assets/Images/Arch1.jpg",
+        },
+        {
+          id: 2,
+          title: "Desert Outpost",
+          category: "Low Poly",
+          image: "Assets/Images/Low1.jpg",
+        },
+        {
+          id: 3,
+          title: "Sci-Fi Research Facility",
+          category: "Mid Poly",
+          image: "Assets/Images/Mid1.jpg",
+        },
+        {
+          id: 4,
+          title: "Gothic Cathedral",
+          category: "Architecture",
+          image: "Assets/Images/Arch2.jpg",
+        },
+        {
+          id: 5,
+          title: "Cozy Cabin",
+          category: "Low Poly",
+          image: "Assets/Images/Low2.jpg",
+        },
+        {
+          id: 6,
+          title: "Cyberpunk Alleyway",
+          category: "Mid Poly",
+          image: "Assets/Images/Mid2.jpg",
+        },
+      ];
+      const categories = ["All", "Architecture", "Low Poly", "Mid Poly"];
+      let currentFilter = "All";
+
+      const gridContainer = document.getElementById("projects-grid");
+      const filterContainer = document.getElementById("filter-buttons");
+
+      function renderFilters() {
+        filterContainer.innerHTML = "";
+        categories.forEach((cat) => {
+          const active = cat === currentFilter;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `px-5 py-2 rounded-full text-sm font-medium ${active ? "filter-active" : "filter-inactive"}`;
+          btn.textContent = cat;
+          btn.setAttribute("aria-pressed", active);
+          btn.onclick = () => {
+            currentFilter = cat;
+            renderFilters();
+            renderProjects();
+          };
+          filterContainer.appendChild(btn);
+        });
+      }
+
+      function renderProjects() {
+        gridContainer.innerHTML = "";
+        const list =
+          currentFilter === "All"
+            ? projectsData
+            : projectsData.filter((p) => p.category === currentFilter);
+        list.forEach((p) => {
+          const card = document.createElement("div");
+          card.className = "project-card overflow-hidden cursor-pointer group";
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("aria-label", `View details for ${p.title}`);
+          card.onclick = () => openModal(p.image, p.title);
+          card.onkeydown = (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openModal(p.image, p.title);
+            }
+          };
+          card.innerHTML = `
+            <div class="relative h-[50vh] min-h-[350px] w-full overflow-hidden">
+              <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+              <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center">
+                <h3 class="text-[#f2f2f2] font-bold text-3xl mb-4 font-outfit translate-y-4 group-hover:translate-y-0 transition-transform duration-300">${p.title}</h3>
+                <div class="btn-glow px-6 py-2 rounded-full text-[#f2f2f2] text-sm flex items-center gap-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
+                  <i class="ph ph-magnifying-glass-plus text-lg"></i> View Image
+                </div>
+              </div>
+            </div>`;
+          gridContainer.appendChild(card);
+        });
+      }
+
+      // ──────────────────────────────────────────────
+      //  MODAL
+      // ──────────────────────────────────────────────
+      const modal = document.getElementById("image-modal");
+      const modalImg = document.getElementById("modal-image");
+      const modalDownload = document.getElementById("modal-download");
+      const imageContainer = document.getElementById("image-container");
+
+      let currentZoom = 1,
+        isDragging = false,
+        startX,
+        startY,
+        tx = 0,
+        ty = 0;
+
+      function changeZoom(d) {
+        currentZoom = Math.max(0.5, Math.min(currentZoom + d, 4));
+        applyTransform();
+      }
+      function resetZoom() {
+        currentZoom = 1;
+        tx = 0;
+        ty = 0;
+        applyTransform();
+      }
+      function applyTransform() {
+        modalImg.style.transform = `translate(${tx}px,${ty}px) scale(${currentZoom})`;
+      }
+
+      imageContainer.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        changeZoom(e.deltaY > 0 ? -0.1 : 0.1);
+      });
+      modalImg.addEventListener("mousedown", (e) => {
+        if (currentZoom > 1) {
+          isDragging = true;
+          startX = e.clientX - tx;
+          startY = e.clientY - ty;
+          modalImg.style.cursor = "grabbing";
+        }
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        tx = e.clientX - startX;
+        ty = e.clientY - startY;
+        applyTransform();
+      });
+      window.addEventListener("mouseup", () => {
+        isDragging = false;
+        modalImg.style.cursor = "move";
+      });
+
+      function openModal(src, title) {
+        modalImg.src = src;
+        resetZoom();
+        modalDownload.onclick = async (e) => {
+          e.preventDefault();
+          try {
+            const blob = await (await fetch(src)).blob();
+            const url = URL.createObjectURL(blob);
+            const a = Object.assign(document.createElement("a"), {
+              href: url,
+              download: `${title.replace(/\s+/g, "_").toLowerCase()}.jpg`,
+            });
+            a.style.display = "none";
+            document.body.appendChild(a);
+            a.click();
+            URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+          } catch {
+            window.open(src, "_blank");
+          }
+        };
+        modal.classList.remove("hidden");
+        document.body.classList.add("modal-open");
+      }
+      function closeModal() {
+        modal.classList.add("hidden");
+        document.body.classList.remove("modal-open");
+        modalImg.src = "";
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.classList.contains("hidden"))
+          closeModal();
+      });
+
+      // ──────────────────────────────────────────────
+      //  INIT
+      // ──────────────────────────────────────────────
+      renderFilters();
+      renderProjects();
+
+      // Restore saved theme
+      try {
+        const saved = localStorage.getItem("s2t-theme");
+        if (saved && THEMES[saved]) applyTheme(saved);
+      } catch (_) {}
+
+      // playsInline for Firefox
+      const heroVid = document.getElementById("hero-video");
+      if (heroVid) heroVid.playsInline = true;
+    </script>
+  </body>
+</html>
